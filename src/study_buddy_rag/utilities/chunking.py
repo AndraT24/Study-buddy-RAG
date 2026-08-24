@@ -25,10 +25,25 @@ def embedData(data: list[str]) -> list[list[float]]:
     return [embedding.values for embedding in embeddedData.embeddings]
 
 
-testText = "Dr. Alvarez began the lecture by reviewing the previous week's material on cellular respiration. She explained that glycolysis occurs in the cytoplasm and produces a net gain of 2 ATP molecules per glucose molecule, roughly 98.6% of which is later used in downstream reactions. ""Does everyone remember the three stages?"" she asked, pausing to check the room. After a brief silence, she continued, walking through the citric acid cycle in detail. This process, she noted, takes place in the mitochondrial matrix and is sometimes referred to as the Krebs cycle, e.g. in older textbooks or Fig. 3.2 of the assigned reading. Toward the end of class, she mentioned that next week's exam would cover chapters 4 through 7... students groaned audibly at this news."
+#testText = "Dr. Alvarez began the lecture by reviewing the previous week's material on cellular respiration. She explained that glycolysis occurs in the cytoplasm and produces a net gain of 2 ATP molecules per glucose molecule, roughly 98.6% of which is later used in downstream reactions. ""Does everyone remember the three stages?"" she asked, pausing to check the room. After a brief silence, she continued, walking through the citric acid cycle in detail. This process, she noted, takes place in the mitochondrial matrix and is sometimes referred to as the Krebs cycle, e.g. in older textbooks or Fig. 3.2 of the assigned reading. Toward the end of class, she mentioned that next week's exam would cover chapters 4 through 7... students groaned audibly at this news."
 
-embedData(splitIntoSentences(testText))
-  
+import numpy
+
+def cosineSimilarity(vectorA: list[float], vectorB: list[float]) -> float:
+    """
+        Dot product between the two vectors / mag A * mag B    
+    """
+    a = numpy.array(vectorA).reshape(-1)
+    b = numpy.array(vectorB).reshape(-1)
+    dotProduct = numpy.dot(a, b)
+    
+    magVectorA = numpy.linalg.norm(a)
+    magVectorB = numpy.linalg.norm(b)
+    
+    similarity = round((dotProduct / (magVectorA * magVectorB)), 5)
+    
+    return similarity
+
 
 def splitIntoChunks(fileContent: str) -> list[str]:
     """
