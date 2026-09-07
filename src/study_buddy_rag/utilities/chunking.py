@@ -21,12 +21,24 @@ def splitIntoSentences(fileContent: str) -> list[str]:
     sentences = sent_tokenize(fileContent)
     return sentences
 
-def embedData(data: list[str]) -> list[list[float]]:
+def embedData(data: list[str], taskType: str = "semantic") -> list[list[float]]:
+    if taskType == "semantic":
+        configuration = types.EmbedContentConfig(task_type="SEMANTIC_SIMILARITY")
+    
+    elif taskType == "document":
+        configuration = types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT")
+    
+    elif taskType == "query":
+        configuration = types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT")     
+    
+    else:
+        raise ValueError(f"Invalid task type: {taskType}")
+        
     embeddedData = clientGemini.models.embed_content(
         model = "gemini-embedding-001",
         contents = data,
-        config=types.EmbedContentConfig(task_type="SEMANTIC_SIMILARITY")
-)
+        config = configuration
+    )
     return [embedding.values for embedding in embeddedData.embeddings]
 
 
