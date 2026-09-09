@@ -6,7 +6,6 @@ curs = connection.cursor()
 #CREATE
 
 def addNewDocuments(fileName: str) -> int:
-    
     try:
         curs.execute("""
                 INSERT INTO documents (filename)
@@ -57,9 +56,17 @@ def getSimilarChunks(queryEmbedding: list[float]) -> list:
 
 #DELETE
 
-def deleteDocument():
+def deleteDocument(id: int, fileName: str):
+    curs.execute("""
+                 DELETE FROM documents
+                 WHERE id = %s AND filename = %s;
+                 """, (id, fileName))
     return
 
 
-def deleteChunk():
-    return
+def deleteChunk(id: int, chunkIndex: int):
+    curs.execute("""
+                 DELETE FROM chunks
+                 WHERE id = %s AND chunk_index = %s;
+                 """, (id, chunkIndex))
+    
