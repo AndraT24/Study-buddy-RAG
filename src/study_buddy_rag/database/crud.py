@@ -50,7 +50,7 @@ def getSimilarChunks(queryEmbedding: list[float]) -> list:
                     FROM chunks
                     ORDER BY embedding <=> %s
                     LIMIT 5;
-                    """, (queryEmbedding,))
+                    """, (queryEmbedding, queryEmbedding))
         
         results = curs.fetchall()
         return results
@@ -76,12 +76,12 @@ def deleteDocument(id: int, fileName: str):
             raise
 
 
-def deleteChunk(id: int, chunkIndex: int):
+def deleteChunk(chunkId: int, chunkIndex: int):
     try:
         curs.execute("""
                  DELETE FROM chunks
                  WHERE id = %s AND chunk_index = %s;
-                 """, (id, chunkIndex))
+                 """, (chunkId, chunkIndex))
         
         connection.commit()
     
