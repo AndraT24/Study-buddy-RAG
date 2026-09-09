@@ -35,38 +35,59 @@ def addNewChunks(documentID: int, chunks: list[str], embeddings: list[list[float
   
   
 def addNewChunk(documentID: int, chunkIndex: int, text: str, embedding: list[float]):
-    curs.execute("""
+    try:
+        curs.execute("""
                 INSERT INTO chunks (document_ID, chunk_index, text, embedding)
                 VALUES (%s, %s, %s, %s);
                 """, (documentID, chunkIndex, text, embedding))
 
+    except p.Error as e:
+        connection.rollback()
+        raise
 #READ
 
 def getSimilarChunks(queryEmbedding: list[float]) -> list:
-    curs.execute("""
-                 SELECT text, embedding <=> %s AS distance
-                 FROM chunks
-                 ORDER BY embedding <=> %s
-                 LIMIT 5;
-                 """, (queryEmbedding,))
-    
-    results = curs.fetchall()
-    return results
+    try:
+        
+        curs.execute("""
+                    SELECT text, embedding <=> %s AS distance
+                    FROM chunks
+                    ORDER BY embedding <=> %s
+                    LIMIT 5;
+                    """, (queryEmbedding,))
+        
+        results = curs.fetchall()
+        return results
+   
+    except p.Error as e:
+        connection.rollback()
+        raise
 
 
 #DELETE
 
 def deleteDocument(id: int, fileName: str):
-    curs.execute("""
-                 DELETE FROM documents
-                 WHERE id = %s AND filename = %s;
-                 """, (id, fileName))
-    return
+    try:
+        curs.execute("""
+                    DELETE FROM documents
+                    WHERE id = %s AND filename = %s;
+                    """, (id, fileName))
+    
+    except p.Error as e:
+            connection.rollback()
+            raise
 
 
 def deleteChunk(id: int, chunkIndex: int):
-    curs.execute("""
+    try:
+        curs.execute("""
                  DELETE FROM chunks
                  WHERE id = %s AND chunk_index = %s;
                  """, (id, chunkIndex))
+    
+    except p.Error as e:
+            connection.rollback()
+            raise
+        
+
     
