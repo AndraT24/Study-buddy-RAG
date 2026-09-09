@@ -43,23 +43,17 @@ def addNewChunk(documentID: int, chunkIndex: int, text: str, embedding: list[flo
 
 #READ
 
-def getDocument():
-    return
+def getSimilarChunks(queryEmbedding: list[float]) -> list:
+    curs.execute("""
+                 SELECT text, embedding <=> %s AS distance
+                 FROM chunks
+                 ORDER BY embedding <=> %s
+                 LIMIT 5;
+                 """, (queryEmbedding,))
+    
+    results = curs.fetchall()
+    return results
 
-
-def getChunk():
-    return
-
-
-
-#UPDATE
-
-def updateDocument():
-    return
-
-
-def updateChunk():
-    return
 
 #DELETE
 
