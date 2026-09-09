@@ -35,15 +35,11 @@ def addNewChunks(documentID: int, chunks: list[str], embeddings: list[list[float
   
   
 def addNewChunk(documentID: int, chunkIndex: int, text: str, embedding: list[float]):
-    try:
-        curs.execute("""
-                INSERT INTO chunks (document_ID, chunk_index, text, embedding)
-                VALUES (%s, %s, %s, %s);
-                """, (documentID, chunkIndex, text, embedding))
+    curs.execute("""
+            INSERT INTO chunks (document_ID, chunk_index, text, embedding)
+            VALUES (%s, %s, %s, %s);
+            """, (documentID, chunkIndex, text, embedding))
 
-    except p.Error as e:
-        connection.rollback()
-        raise
 #READ
 
 def getSimilarChunks(queryEmbedding: list[float]) -> list:
@@ -72,6 +68,8 @@ def deleteDocument(id: int, fileName: str):
                     DELETE FROM documents
                     WHERE id = %s AND filename = %s;
                     """, (id, fileName))
+        
+        connection.commit()
     
     except p.Error as e:
             connection.rollback()
@@ -84,6 +82,8 @@ def deleteChunk(id: int, chunkIndex: int):
                  DELETE FROM chunks
                  WHERE id = %s AND chunk_index = %s;
                  """, (id, chunkIndex))
+        
+        connection.commit()
     
     except p.Error as e:
             connection.rollback()
