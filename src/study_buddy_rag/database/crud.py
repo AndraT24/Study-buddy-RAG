@@ -1,11 +1,13 @@
 import psycopg2 as p
+from psycopg2.extensions import cursor
 from connection import connection # type: ignore
 
-curs = connection.cursor()
+#upgrade to connection pool 
 
 #CREATE
 
 def addNewDocuments(fileName: str) -> int:
+    curs = connection.cursor()
     try:
         curs.execute("""
                 INSERT INTO documents (filename)
@@ -21,20 +23,27 @@ def addNewDocuments(fileName: str) -> int:
         connection.rollback()
         raise 
     
+    finally:
+        curs.close()
+    
     
 def addNewChunks(documentID: int, chunks: list[str], embeddings: list[list[float]]):
+    curs = connection.cursor()
     try:
         for index, value in enumerate(chunks):
-            addNewChunk(documentID, index, value, embeddings[index])
+            addNewChunk(documentID, index, value, embeddings[index], curs)
         
         connection.commit()
         
     except p.Error as e:
         connection.rollback()
         raise
+    
+    finally:
+            curs.close()
   
   
-def addNewChunk(documentID: int, chunkIndex: int, text: str, embedding: list[float]):
+def addNewChunk(documentID: int, chunkIndex: int, text: str, embedding: list[float], curs: cursor):
     curs.execute("""
             INSERT INTO chunks (document_ID, chunk_index, text, embedding)
             VALUES (%s, %s, %s, %s);
@@ -43,8 +52,8 @@ def addNewChunk(documentID: int, chunkIndex: int, text: str, embedding: list[flo
 #READ
 
 def getSimilarChunks(queryEmbedding: list[float]) -> list:
+    curs = connection.cursor()
     try:
-        
         curs.execute("""
                     SELECT text, embedding <=> %s AS distance
                     FROM chunks
@@ -58,11 +67,15 @@ def getSimilarChunks(queryEmbedding: list[float]) -> list:
     except p.Error as e:
         connection.rollback()
         raise
+    
+    finally:
+            curs.close()
 
 
 #DELETE
 
 def deleteDocument(id: int, fileName: str):
+    curs = connection.cursor()
     try:
         curs.execute("""
                     DELETE FROM documents
@@ -72,11 +85,16 @@ def deleteDocument(id: int, fileName: str):
         connection.commit()
     
     except p.Error as e:
-            connection.rollback()
-            raise
+        connection.rollback()
+        raise
+    
+    finally:
+            curs.close()
+        
 
 
 def deleteChunk(chunkId: int, chunkIndex: int):
+    curs = connection.cursor()
     try:
         curs.execute("""
                  DELETE FROM chunks
@@ -86,8 +104,12 @@ def deleteChunk(chunkId: int, chunkIndex: int):
         connection.commit()
     
     except p.Error as e:
-            connection.rollback()
-            raise
+        connection.rollback()
+        raise
+    
+    finally:
+            curs.close()
+        
         
 
     
