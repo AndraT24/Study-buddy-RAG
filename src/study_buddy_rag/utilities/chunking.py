@@ -1,17 +1,13 @@
 """
-    The following functions deal with processing a file and placing it into a vector database
+    Chunking utilities for RAG ingestion pipeline
+    Splits documents into sentences, embeds them and groups them into semantic
+    chunks using cosine similarity against a running chunk vector average.
 """
 
 import numpy
 from nltk.tokenize import sent_tokenize
 from google.genai import types
 from study_buddy_rag.llm_calls import clientGemini
-
-
-#String is split into chunks which are placed in a list
-#Semantic chunking required for logically splitting string
-#Split at paragraphs/headings
-#Use NLTK for sentence tokenization
 
 
 COSINE_SIMILARITY_THRESHOLD = 0.78
@@ -64,6 +60,8 @@ def cosineSimilarity(vectorA: list[float], vectorB: list[float]) -> float:
 
 def getVectorMean(chunk: list[list[float]]) -> numpy.ndarray:
     return numpy.mean(numpy.array(chunk), 0)
+    #axis = 0 averages down each embedding dimension across all vectors in the chunk
+    #preserves vector shape
 
 
 def semanticChunkSplit(sentences: list[str], embeddedData: list[list[float]]) -> list[str]: 
@@ -101,6 +99,4 @@ def semanticChunkSplit(sentences: list[str], embeddedData: list[list[float]]) ->
         chunks.append(currentChunkString)
             
     return chunks
-
-#def uploadToDatabase(fileContent) -> None:
-    
+ 
