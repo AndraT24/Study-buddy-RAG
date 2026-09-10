@@ -1,16 +1,17 @@
 [project]
-name = "code"
+name = "study-buddy-rag"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi[standard]>=0.141.1",
+    "google-genai>=2.19.0",
     "python-multipart>=0.0.32",
 ]
 
 [project.scripts]
-code = "code:main"
+study-buddy-rag = "study-budy-rag:main"
 
 [build-system]
 requires = ["uv_build>=0.12.3,<0.13.0"]
