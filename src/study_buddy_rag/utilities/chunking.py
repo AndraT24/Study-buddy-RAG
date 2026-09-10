@@ -29,7 +29,7 @@ def embedData(data: list[str], taskType: str = "semantic") -> list[list[float]]:
         configuration = types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT")
     
     elif taskType == "query":
-        configuration = types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT")     
+        configuration = types.EmbedContentConfig(task_type="RETRIEVAL_QUERY")     
     
     else:
         raise ValueError(f"Invalid task type: {taskType}")
