@@ -6,5 +6,6 @@ try:
     connection = p.connect(database="study_buddy", user="andrat")
     register_vector(connection)
 
-except:
-    print("Database connection unsuccessful")
+except p.Error as e:
+    print(f"Database connection failed: {e}")
+    raise
