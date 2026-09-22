@@ -19,13 +19,13 @@ def splitIntoSentences(fileContent: str) -> list[str]:
 
 def embedData(data: list[str], taskType: str = "semantic") -> list[list[float]]:
     if taskType == "semantic":
-        configuration = types.EmbedContentConfig(task_type="SEMANTIC_SIMILARITY")
+        configuration = types.EmbedContentConfig(task_type="SEMANTIC_SIMILARITY", output_dimensionality=768)
     
     elif taskType == "document":
-        configuration = types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT")
+        configuration = types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT", output_dimensionality=768)
     
     elif taskType == "query":
-        configuration = types.EmbedContentConfig(task_type="RETRIEVAL_QUERY")     
+        configuration = types.EmbedContentConfig(task_type="RETRIEVAL_QUERY", output_dimensionality=768)     
     
     else:
         raise ValueError(f"Invalid task type: {taskType}")
