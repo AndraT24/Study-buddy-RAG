@@ -1,6 +1,6 @@
 import psycopg2 as p
 from psycopg2.extensions import cursor
-from connection import connection # type: ignore
+from study_buddy_rag.database.connection import connection # type: ignore
 
 #upgrade to connection pool 
 
