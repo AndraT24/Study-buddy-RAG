@@ -28,11 +28,13 @@ def addNewDocuments(fileName: str) -> int:
     
     
 def addNewChunks(documentID: int, chunks: list[str], embeddings: list[list[float]]):
+    if len(chunks) != len(embeddings):
+        raise ValueError("Chunks and embeddings must have same length")
+    
     curs = connection.cursor()
     try:
         for index, value in enumerate(chunks):
             addNewChunk(documentID, index, value, embeddings[index], curs)
-        
         connection.commit()
         
     except p.Error as e:
@@ -55,9 +57,9 @@ def getSimilarChunks(queryEmbedding: list[float]) -> list:
     curs = connection.cursor()
     try:
         curs.execute("""
-                    SELECT text, embedding <=> %s AS distance
+                    SELECT text, embedding <=> %s::vector AS distance
                     FROM chunks
-                    ORDER BY embedding <=> %s
+                    ORDER BY embedding <=> %s::vector
                     LIMIT 5;
                     """, (queryEmbedding, queryEmbedding))
         
