@@ -8,7 +8,7 @@ from google import genai
 
 clientGroq = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 
-def promptGroq(prompt: str):
+def promptGroq(prompt: str) -> str:
     try:
         chatCompletion = clientGroq.chat.completions.create(
             model = "openai/gpt-oss-20b",
