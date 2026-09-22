@@ -4,22 +4,26 @@ load_dotenv()
 import os
 from groq import Groq 
 from google import genai
-"""
+
+
 clientGroq = Groq(api_key=os.environ.get("GROQ_API_KEY"))
-chatCompletion = clientGroq.chat.completions.create(
+
+def promptGroq(prompt: str):
+    try:
+        chatCompletion = clientGroq.chat.completions.create(
+            model = "llama-3.1-8b-instant",
+            messages = [
+                {
+                    "role":"user",
+                    "content": prompt, 
+                }
+            ]
+        )
+        return chatCompletion.choices[0].message.content
     
-    messages = [
-        {
-            "role":"user",
-            "content": "", #here will be entered what the user is asking with data from vector db
-        }
-    ],
-    model = "llama-3.1-8b-instant",
-)
-
-print(chatCompletion.choices[0].message.content)
-
-"""
+    except Exception as e:
+        print(f"LLM request failed: {e}")
+        raise
 
 clientGemini = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
