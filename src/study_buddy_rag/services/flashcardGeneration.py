@@ -12,7 +12,7 @@ def generateFlashcards(fileChunks: list[str]) -> list[dict]:
         
         try:
             flashcardsJSON = json.loads(response)
-            flashcards.extend(flashcardsJSON[flashcards])
+            flashcards.extend(flashcardsJSON["flashcards"])
         
         except (json.JSONDecodeError, KeyError) as e:
             print(f"Invalid JSON syntax: {e}\nEffected chunks: {fileChunks[i: i + 5]}")
