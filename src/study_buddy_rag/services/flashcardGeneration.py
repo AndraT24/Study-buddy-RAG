@@ -4,7 +4,7 @@ from study_buddy_rag.services.promptBuilder import buildPromptFlashcards
 from study_buddy_rag.llm_calls import promptGroq
 
 
-def generateFlashcards(fileChunks: list[str]) -> list[dict]:
+def generateFlashcards(fileChunks: list[str]) -> list[dict[str, str]]:
     flashcards = []
     for i in range(0, len(fileChunks), 5):
         prompt = buildPromptFlashcards(fileChunks[i: i + 5])
