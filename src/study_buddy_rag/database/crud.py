@@ -51,6 +51,29 @@ def addNewChunk(documentID: int, chunkIndex: int, text: str, embedding: list[flo
             VALUES (%s, %s, %s, %s);
             """, (documentID, chunkIndex, text, embedding))
 
+
+def addNewFlashcard(documentID: int, flashcards: list[dict[str, str]]):
+    curs = connection.cursor()
+    
+    try:
+        for flashcard in flashcards:
+            curs.execute("""
+                         INSERT INTO flashcards (document_id, question, answer)
+                         VALUES (%s, %s, %s);
+                         """, 
+                         (documentID, flashcard["question"], flashcard["answer"]))
+        
+        connection.commit()
+        
+    except p.Error as e:
+        connection.rollback()
+        raise
+        
+    finally:
+        curs.close()
+        
+    
+    
 #READ
 
 def getSimilarChunks(queryEmbedding: list[float]) -> list:
