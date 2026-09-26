@@ -1,4 +1,4 @@
-def buildPromptQuery(userQuery: str, context: list[str]):
+def buildPromptQuery(userQuery: str, context: list[str]) -> str:
     contextText = "\n\n".join(context)
     llmPrompt = f"""Use only the following context from the user's notes to answer the question.
                 If the context doesnt contain enough information to answer, say so clearly rather than guessing.
@@ -10,7 +10,7 @@ def buildPromptQuery(userQuery: str, context: list[str]):
     
     return llmPrompt
 
-def buildPromptFlashcards(context: list[str]) -> dict:
+def buildPromptFlashcards(context: list[str]) -> str:
     contextText = "\n\n".join(context)
     llmPrompt = f"""
             You are an AI study assistant that creates high-quality flashcards from study notes.
