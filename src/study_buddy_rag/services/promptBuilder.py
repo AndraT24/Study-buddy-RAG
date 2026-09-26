@@ -28,15 +28,15 @@ def buildPromptFlashcards(context: list[str]) -> dict:
 
             Return the flashcards as valid JSON in exactly this format:
 
-            
+            {{
             "flashcards": [
                 "question": "",
                 "answer": ""
             ]
-            
+            }}
 
             Context:
-            {context}
+            {contextText}
 
                 """
     return llmPrompt
